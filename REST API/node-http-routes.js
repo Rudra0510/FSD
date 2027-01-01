@@ -31,8 +31,14 @@ function readBody(req) {
   });
 }
 
-const server = http.createServer((req, res) => {
-  sendJson(res, 200, { message: 'Pure Node.js HTTP API ready' });
+const server = http.createServer(async (req, res) => {
+  const { method, url } = req;
+
+  if (method === 'GET' && url === '/users') {
+    return sendJson(res, 200, users);
+  }
+
+  sendJson(res, 404, { message: 'Route not found' });
 });
 
 server.listen(PORT, () => {
