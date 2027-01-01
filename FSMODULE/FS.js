@@ -33,11 +33,23 @@ async function updateFile() {
   }
 }
 
+// 4. DELETE
+async function deleteFile() {
+  try {
+    await fs.unlink(fileName);
+    console.log('\nFile deleted successfully');
+  } catch (error) {
+    console.log('Error:', error.message);
+  }
+}
+
+// Execute CRUD operations
 async function main() {
   await createFile();
   await readFile();
   await updateFile();
   await readFile();
+  await deleteFile();
 }
 
 main();
