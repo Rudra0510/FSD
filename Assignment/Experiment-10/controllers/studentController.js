@@ -12,4 +12,14 @@ async function createStudent(req, res, next) {
   }
 }
 
-module.exports = { createStudent };
+// GET /api/students
+async function getStudents(_req, res, next) {
+  try {
+    const students = await Student.find().sort({ rollNo: 1 });
+    res.json({ success: true, count: students.length, data: students });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { createStudent, getStudents };
