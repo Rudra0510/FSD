@@ -68,4 +68,28 @@ async function updateStudent(req, res, next) {
   }
 }
 
-module.exports = { createStudent, getStudents, getStudentById, updateStudent };
+// DELETE /api/students/:id
+async function deleteStudent(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      res.status(400);
+      throw new Error('Invalid student ID');
+    }
+    const student = await Student.findByIdAndDelete(req.params.id);
+    if (!student) {
+      res.status(404);
+      throw new Error('Student not found');
+    }
+    res.json({ success: true, message: 'Student deleted successfully' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = {
+  createStudent,
+  getStudents,
+  getStudentById,
+  updateStudent,
+  deleteStudent,
+};
