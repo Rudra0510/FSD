@@ -1,21 +1,22 @@
 import fs from 'fs/promises';
 
 const fileName = 'student.txt';
+const renamedFile = 'student_updated.txt';
 
 // 1. CREATE
-async function createFile() {
+async function createFile(target = fileName) {
   try {
-    await fs.writeFile(fileName, 'Name: Rudra\nCourse: B.Tech CSE', 'utf8');
-    console.log('File created successfully');
+    await fs.writeFile(target, 'Name: Rudra\nCourse: B.Tech CSE', 'utf8');
+    console.log('File created successfully:', target);
   } catch (error) {
     console.log('Error:', error.message);
   }
 }
 
 // 2. READ
-async function readFile() {
+async function readFile(target = fileName) {
   try {
-    const data = await fs.readFile(fileName, 'utf8');
+    const data = await fs.readFile(target, 'utf8');
     console.log('\nFile Content:');
     console.log(data);
   } catch (error) {
@@ -24,20 +25,30 @@ async function readFile() {
 }
 
 // 3. UPDATE
-async function updateFile() {
+async function updateFile(target = fileName) {
   try {
-    await fs.appendFile(fileName, '\nCollege: ABES Engineering College', 'utf8');
-    console.log('\nFile updated successfully');
+    await fs.appendFile(target, '\nCollege: ABES Engineering College', 'utf8');
+    console.log('\nFile updated successfully:', target);
   } catch (error) {
     console.log('Error:', error.message);
   }
 }
 
-// 4. DELETE
-async function deleteFile() {
+// 4. RENAME
+async function renameFile(oldPath = fileName, newPath = renamedFile) {
   try {
-    await fs.unlink(fileName);
-    console.log('\nFile deleted successfully');
+    await fs.rename(oldPath, newPath);
+    console.log(`\nFile renamed: ${oldPath} -> ${newPath}`);
+  } catch (error) {
+    console.log('Error:', error.message);
+  }
+}
+
+// 5. DELETE
+async function deleteFile(target = renamedFile) {
+  try {
+    await fs.unlink(target);
+    console.log('\nFile deleted successfully:', target);
   } catch (error) {
     console.log('Error:', error.message);
   }
@@ -45,11 +56,12 @@ async function deleteFile() {
 
 // Execute CRUD operations
 async function main() {
-  await createFile();
-  await readFile();
-  await updateFile();
-  await readFile();
-  await deleteFile();
+  await createFile(fileName);
+  await readFile(fileName);
+  await updateFile(fileName);
+  await readFile(fileName);
+  await renameFile(fileName, renamedFile);
+  await deleteFile(renamedFile);
 }
 
 main();
