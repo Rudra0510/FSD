@@ -27,3 +27,5 @@ cd <experiment-folder>
 npm install   # if package.json lists dependencies
 npm start
 ```
+
+See [Assignment/Experiment-10/README.md](Assignment/Experiment-10/README.md) for the complete MongoDB + Express project setup and sample API requests.
