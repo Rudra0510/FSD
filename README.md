@@ -12,10 +12,10 @@ Lab experiments and assignments for B.Tech III Semester Full Stack Development W
 | 4 | Basic GraphQL API using `express-graphql` | `graphql-demo/` |
 | 5 | GET, POST, PUT, DELETE routes in Node.js | `REST API/` |
 | 6 | Express.js server serving HTML files via `fs` | `Express-HTML/` |
-| 7 | MongoDB setup (`studentDB.students`) | `Assignment/Experiment-7/` |
-| 8 | MongoDB CRUD operations on `studentDB.students` | `Assignment/Experiment-8/` |
-| 9 | Express + MongoDB Student REST API | `Assignment/Experiment-9/` |
-| 10 | Clean MongoDB + Express GitHub-ready project | `Assignment/Experiment-10/` |
+| 7 | MongoDB setup (`studentDB.students`) | `Experiment-7/` |
+| 8 | MongoDB CRUD operations on `studentDB.students` | `Experiment-8/` |
+| 9 | Express + MongoDB Student REST API | `Experiment-9/` |
+| 10 | Clean MongoDB + Express GitHub-ready project | `Experiment-10/` |
 
 ## Prerequisites
 - Node.js v18+
@@ -28,4 +28,4 @@ npm install   # if package.json lists dependencies
 npm start
 ```
 
-See [Assignment/Experiment-10/README.md](Assignment/Experiment-10/README.md) for the complete MongoDB + Express project setup and sample API requests.
+See [Experiment-10/README.md](Experiment-10/README.md) for the complete MongoDB + Express project setup and sample API requests.
