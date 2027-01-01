@@ -1,0 +1,15 @@
+{
+  "name": "assignment-1-studentapp",
+  "version": "1.0.0",
+  "description": "Assignment 1 - Student Registration Form using Express, MongoDB and Mongoose",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "license": "ISC"
+}
