@@ -1,7 +1,7 @@
 {
-  "name": "package",
+  "name": "fsmodule-exp2",
   "version": "1.0.0",
-  "description": "",
+  "description": "Experiment 2 - File System CRUD operations",
   "homepage": "https://github.com/Rudra0510/JS-Sem3#readme",
   "bugs": {
     "url": "https://github.com/Rudra0510/JS-Sem3/issues"
@@ -15,6 +15,6 @@
   "type": "module",
   "main": "FS.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node FS.js"
   }
 }
