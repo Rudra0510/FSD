@@ -13,9 +13,16 @@ async function createStudent(req, res, next) {
 }
 
 // GET /api/students
-async function getStudents(_req, res, next) {
+async function getStudents(req, res, next) {
   try {
-    const students = await Student.find().sort({ rollNo: 1 });
+    const filter = {};
+    if (req.query.course) {
+      filter.course = req.query.course.trim();
+    }
+    if (req.query.minAge) {
+      filter.age = { $gt: Number(req.query.minAge) };
+    }
+    const students = await Student.find(filter).sort({ rollNo: 1 });
     res.json({ success: true, count: students.length, data: students });
   } catch (err) {
     next(err);
