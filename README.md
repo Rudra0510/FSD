@@ -16,3 +16,14 @@ Lab experiments and assignments for B.Tech III Semester Full Stack Development W
 | 8 | MongoDB CRUD operations on `studentDB.students` | `Assignment/Experiment-8/` |
 | 9 | Express + MongoDB Student REST API | `Assignment/Experiment-9/` |
 | 10 | Clean MongoDB + Express GitHub-ready project | `Assignment/Experiment-10/` |
+
+## Prerequisites
+- Node.js v18+
+- MongoDB (local `mongodb://127.0.0.1:27017` or MongoDB Atlas)
+
+## Running an Experiment
+```bash
+cd <experiment-folder>
+npm install   # if package.json lists dependencies
+npm start
+```
