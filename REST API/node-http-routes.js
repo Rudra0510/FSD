@@ -49,6 +49,19 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, user);
     }
 
+    const match = url.match(/^\/users\/(\d+)$/);
+    if (method === 'PUT' && match) {
+      const id = Number(match[1]);
+      const user = users.find((u) => u.id === id);
+      if (!user) {
+        return sendJson(res, 404, { message: 'User not found' });
+      }
+      const body = await readBody(req);
+      user.name = body.name ?? user.name;
+      user.email = body.email ?? user.email;
+      return sendJson(res, 200, { message: 'User updated', user });
+    }
+
     sendJson(res, 404, { message: 'Route not found' });
   } catch {
     sendJson(res, 400, { message: 'Invalid JSON body' });
