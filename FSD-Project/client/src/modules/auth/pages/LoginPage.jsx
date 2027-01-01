@@ -107,12 +107,6 @@ export function LoginPage() {
         <p className="auth-switch">
           New to CampusConnect? <Link to="/register">Create a student account</Link>
         </p>
-
-        <div className="demo-box">
-          <strong>Demo accounts:</strong>
-          <div className="mt-1">Admin: admin@campusconnect.edu / Password123!</div>
-          <div>Student: ananya@campusconnect.edu / Password123!</div>
-        </div>
       </div>
     </AuthLayout>
   );
