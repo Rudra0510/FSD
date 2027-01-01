@@ -5,4 +5,8 @@ process.nextTick(() => {
   console.log('2. process.nextTick callback');
 });
 
+Promise.resolve().then(() => {
+  console.log('3. Promise.then microtask');
+});
+
 console.log('5. End (synchronous)');
