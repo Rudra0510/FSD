@@ -34,7 +34,17 @@ async function updateFile(target = fileName) {
   }
 }
 
-// 4. RENAME
+// 4. INFO
+async function showFileInfo(target = fileName) {
+  try {
+    const stats = await fs.stat(target);
+    console.log(`\nFile size: ${stats.size} bytes`);
+  } catch (error) {
+    console.log('Error:', error.message);
+  }
+}
+
+// 5. RENAME
 async function renameFile(oldPath = fileName, newPath = renamedFile) {
   try {
     await fs.rename(oldPath, newPath);
@@ -44,7 +54,7 @@ async function renameFile(oldPath = fileName, newPath = renamedFile) {
   }
 }
 
-// 5. DELETE
+// 6. DELETE
 async function deleteFile(target = renamedFile) {
   try {
     await fs.unlink(target);
@@ -60,6 +70,7 @@ async function main() {
   await readFile(fileName);
   await updateFile(fileName);
   await readFile(fileName);
+  await showFileInfo(fileName);
   await renameFile(fileName, renamedFile);
   await deleteFile(renamedFile);
 }
