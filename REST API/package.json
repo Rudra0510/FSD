@@ -1,13 +1,14 @@
 {
-  "name": "rest-api",
+  "name": "rest-api-exp5",
   "version": "1.0.0",
-  "description": "",
+  "description": "Experiment 5 - GET, POST, PUT, DELETE routes in Node.js",
   "license": "ISC",
   "author": "",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "http": "node node-http-routes.js"
   },
   "dependencies": {
     "express": "^5.2.1"
