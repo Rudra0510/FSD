@@ -2,47 +2,43 @@ const express = require('express');
 const mongoose = require('mongoose');
 
 const app = express();
-
 app.use(express.json());
 
-// MongoDB Connection
-mongoose.connect('mongodb://127.0.0.1:27017/college')
-.then(() => console.log("MongoDB Connected"));
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/studentDB';
+const PORT = process.env.PORT || 5000;
 
-// Student Schema
+mongoose
+  .connect(MONGO_URI)
+  .then(() => console.log('MongoDB Connected to studentDB'))
+  .catch((err) => console.error('MongoDB connection error:', err.message));
+
 const Student = mongoose.model('Student', {
-    name: String,
-    rollno: Number,
-    course: String
+  name: String,
+  rollno: Number,
+  age: Number,
+  course: String,
 });
 
-// 1. POST - Add Student
 app.post('/students', async (req, res) => {
-    const student = await Student.create(req.body);
-    res.send("Student Added Successfully");
+  const student = await Student.create(req.body);
+  res.status(201).json({ message: 'Student Added Successfully', student });
 });
 
-// 2. GET - Display All Students
 app.get('/students', async (req, res) => {
-    const data = await Student.find();
-    res.send(data);
+  const data = await Student.find();
+  res.json(data);
 });
 
-// 3. PUT - Update Student
 app.put('/students/:id', async (req, res) => {
-    await Student.findByIdAndUpdate(
-        req.params.id, req.body
-    );
-    res.send("Student Updated");
+  const updated = await Student.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json({ message: 'Student Updated', student: updated });
 });
 
-// 4. DELETE - Delete Student
 app.delete('/students/:id', async (req, res) => {
-    await Student.findByIdAndDelete(req.params.id);
-    res.send("Student Deleted");
+  await Student.findByIdAndDelete(req.params.id);
+  res.json({ message: 'Student Deleted' });
 });
 
-// Start Server
-app.listen(5000, () => {
-    console.log("Server Started");
+app.listen(PORT, () => {
+  console.log(`Server Started on http://localhost:${PORT}`);
 });
