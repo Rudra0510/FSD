@@ -35,3 +35,13 @@ PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://127.0.0.1:27017/studentDB
 ```
+
+## API Endpoints
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/health` | Check API status |
+| POST | `/api/students` | Add a new student |
+| GET | `/api/students` | Get all students (supports `?course=` and `?minAge=`) |
+| GET | `/api/students/:id` | Get a student by ID |
+| PUT | `/api/students/:id` | Update a student by ID |
+| DELETE | `/api/students/:id` | Delete a student by ID |
