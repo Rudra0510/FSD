@@ -1,11 +1,17 @@
 // Basic HTTP server using Node.js http module
 import http from 'http';
 
+const PORT = 8000;
+
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.writeHead(200, {
+    'Content-Type': 'text/plain',
+    'X-Powered-By': 'Node.js',
+    'Cache-Control': 'no-cache',
+  });
   res.end('Hello World');
 });
 
-server.listen(8000, () => {
-  console.log('Server is running on http://localhost:8000');
+server.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
