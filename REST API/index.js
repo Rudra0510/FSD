@@ -3,6 +3,7 @@ import express from 'express';
 const app = express();
 app.use(express.json());
 
+let nextId = 3;
 let users = [
   { id: 1, name: 'Rudra', email: 'rudra@example.com' },
   { id: 2, name: 'Ravi', email: 'ravi@example.com' },
@@ -24,11 +25,11 @@ app.get('/users/:id', (req, res) => {
 
 // POST: create a new user
 app.post('/users', (req, res) => {
-  const user = {
-    id: users.length + 1,
-    name: req.body.name,
-    email: req.body.email,
-  };
+  const { name, email } = req.body || {};
+  if (!name || !email) {
+    return res.status(400).json({ message: 'Name and email are required' });
+  }
+  const user = { id: nextId++, name, email };
   users.push(user);
   res.status(201).json(user);
 });
@@ -39,8 +40,8 @@ app.put('/users/:id', (req, res) => {
   if (!user) {
     return res.status(404).json({ message: 'User not found' });
   }
-  user.name = req.body.name ?? user.name;
-  user.email = req.body.email ?? user.email;
+  user.name = req.body?.name ?? user.name;
+  user.email = req.body?.email ?? user.email;
   res.json({ message: 'User updated successfully', user });
 });
 
