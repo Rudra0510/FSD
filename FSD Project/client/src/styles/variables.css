@@ -1,0 +1,85 @@
+:root {
+  /* Sunset Glow Brand Palette */
+  --sunset-primary: #ff6b35;
+  --sunset-primary-hover: #f2551f;
+  --sunset-secondary: #ff4d6d;
+  --sunset-secondary-hover: #eb3659;
+  --sunset-accent: #ffb347;
+  --sunset-gradient: linear-gradient(135deg, #ff6b35, #ff4d6d);
+  --sunset-gradient-hover: linear-gradient(135deg, #f55a24, #f0385a);
+  --sunset-gradient-soft: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 77, 109, 0.08));
+  --sunset-glow: rgba(255, 107, 53, 0.22);
+
+  /* Soft Sunset Tints */
+  --peach-50: #fff8f5;
+  --peach-100: #ffefe8;
+  --peach-200: #ffdcd0;
+  --peach-300: #ffbca6;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-subtle: #f1e4dd;
+  --border-default: #e6d7cf;
+  --border-strong: #d7c3b8;
+  --surface-subtle: #fff4ef;
+  --surface-muted: #f9efea;
+
+  /* Semantic Status Colors */
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-border: #a7f3d0;
+  --success-dot: #10b981;
+
+  --warning-bg: #fff7ed;
+  --warning-text: #c2410c;
+  --warning-border: #fed7aa;
+  --warning-dot: #f97316;
+
+  --progress-bg: #fff1f2;
+  --progress-text: #be123c;
+  --progress-border: #fecdd3;
+  --progress-dot: #ff4d6d;
+
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+  --danger-dot: #ef4444;
+
+  --info-bg: #fff5f0;
+  --info-text: #d9481f;
+  --info-border: #ffd5c2;
+
+  /* Surfaces & Typography */
+  --bg-page: #fff8f5;
+  --bg-surface: #ffffff;
+  --border-color: var(--border-subtle);
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --navbar-height: 74px;
+  --content-max: 1240px;
+
+  /* Rounded Corners (12–20px) */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Warm Shadows */
+  --shadow-xs: 0 1px 2px rgba(31, 41, 55, 0.04);
+  --shadow-sm: 0 4px 14px rgba(31, 41, 55, 0.05), 0 1px 3px rgba(255, 107, 53, 0.04);
+  --shadow-md: 0 12px 30px rgba(31, 41, 55, 0.08), 0 2px 8px rgba(255, 107, 53, 0.07);
+  --shadow-lg: 0 24px 54px rgba(31, 41, 55, 0.14), 0 4px 16px rgba(255, 77, 109, 0.12);
+  --shadow-sunset: 0 8px 22px rgba(255, 77, 109, 0.28);
+  --shadow-sunset-hover: 0 12px 28px rgba(255, 107, 53, 0.34);
+
+  /* Motion (200–300ms) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
+}
