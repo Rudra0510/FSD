@@ -8,9 +8,9 @@ events.on('greet', (name) => {
   console.log(`Hello everyone, my name is ${name}`);
 });
 
-events.on('exit', () => {
-  console.log('Exiting the program...');
+events.on('exit', (reason = 'Normal exit') => {
+  console.log(`Exiting the program: ${reason}`);
 });
 
 events.emit('greet', 'Rudra');
-events.emit('exit');
+events.emit('exit', 'Done');
