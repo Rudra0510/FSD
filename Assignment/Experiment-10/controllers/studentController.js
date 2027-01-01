@@ -29,4 +29,22 @@ async function getStudents(req, res, next) {
   }
 }
 
-module.exports = { createStudent, getStudents };
+// GET /api/students/:id
+async function getStudentById(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      res.status(400);
+      throw new Error('Invalid student ID');
+    }
+    const student = await Student.findById(req.params.id);
+    if (!student) {
+      res.status(404);
+      throw new Error('Student not found');
+    }
+    res.json({ success: true, data: student });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { createStudent, getStudents, getStudentById };
