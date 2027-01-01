@@ -1,12 +1,13 @@
 {
-  "name": "httpmodule",
+  "name": "httpmodule-exp3",
   "version": "1.0.0",
-  "description": "",
+  "description": "Experiment 3 - Basic HTTP Server and Routing",
   "license": "ISC",
   "author": "",
   "type": "module",
   "main": "Myserver.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node Myserver.js",
+    "routes": "node FindRoute/Day8.js"
   }
 }
