@@ -1,15 +1,15 @@
-//stimulae dom like event handling in node.js using events
-//addEventlisterner.on
-//dispatchevent.emit()
-const { log } = require('console');
+// Simulate DOM-like event handling in Node.js using events
 const EventEmitter = require('events');
+
 const emitter = new EventEmitter();
-emitter.on("click" , ()=>{
-    // console.log("Click event triggered");
-    console.log(`hello cse 24 ${name}`);
+
+emitter.on('click', (name) => {
+  console.log(`Click event triggered by ${name}`);
 });
-emitter.on("mouseover" , ()=>{
-    console.log("Mouseover event triggered");
+
+emitter.on('mouseover', () => {
+  console.log('Mouseover event triggered');
 });
-emitter.emit('click', 'rudra');
-emitter.emit('mouseover')
+
+emitter.emit('click', 'Rudra');
+emitter.emit('mouseover');
