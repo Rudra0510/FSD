@@ -47,4 +47,25 @@ async function getStudentById(req, res, next) {
   }
 }
 
-module.exports = { createStudent, getStudents, getStudentById };
+// PUT /api/students/:id
+async function updateStudent(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      res.status(400);
+      throw new Error('Invalid student ID');
+    }
+    const student = await Student.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!student) {
+      res.status(404);
+      throw new Error('Student not found');
+    }
+    res.json({ success: true, data: student });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { createStudent, getStudents, getStudentById, updateStudent };
