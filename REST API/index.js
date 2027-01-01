@@ -1,39 +1,50 @@
 import express from 'express';
+
 const app = express();
 app.use(express.json());
-let users=[
-    { id: 1, name: "Rudra", email: "rudra@example.com" },
-    { id: 2, name: "Ravi", email: "ravi@example.com" }
+
+let users = [
+  { id: 1, name: 'Rudra', email: 'rudra@example.com' },
+  { id: 2, name: 'Ravi', email: 'ravi@example.com' },
 ];
 
-//Get :get request to fetch all users
-app.get('/users',(req,res)=>{
-    res.json(users);
-});
-//Post :post request to create a new user
-app.post('/users',(req,res)=>{
-const user={
-    id:users.length+1,
-    name:req.body.name,
-    email:req.body.email
-};
-users.push(user);
-res.json(user);
-});
-//PUT:request to update a user
-app.put('/users/:id',(req,res)=>{
-    let user=users.find(u=>u.id==req.params.id);
-    user.name=req.body.name;
-    user.email=req.body.email;
-    res.send("user updated successfully");
-     
-    res.json(user);
-    //DELETE:request to delete a user
-    app.delete('/users/:id',(req,res)=>{
-        users=users.filter(u=>u.id!=req.params.id);
-        res.send("user deleted successfully");})
+// GET: fetch all users
+app.get('/users', (req, res) => {
+  res.json(users);
 });
 
-app.listen(8000,()=>{
-    console.log('Server is running on port http://localhost:8000');
+// POST: create a new user
+app.post('/users', (req, res) => {
+  const user = {
+    id: users.length + 1,
+    name: req.body.name,
+    email: req.body.email,
+  };
+  users.push(user);
+  res.status(201).json(user);
+});
+
+// PUT: update a user
+app.put('/users/:id', (req, res) => {
+  const user = users.find((u) => u.id === Number(req.params.id));
+  if (!user) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+  user.name = req.body.name ?? user.name;
+  user.email = req.body.email ?? user.email;
+  res.json({ message: 'User updated successfully', user });
+});
+
+// DELETE: delete a user
+app.delete('/users/:id', (req, res) => {
+  const index = users.findIndex((u) => u.id === Number(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+  users.splice(index, 1);
+  res.json({ message: 'User deleted successfully' });
+});
+
+app.listen(8000, () => {
+  console.log('Server is running on http://localhost:8000');
 });
