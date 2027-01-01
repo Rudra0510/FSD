@@ -1,0 +1,22 @@
+// Pure Node.js HTTP routes for GET, POST, PUT, DELETE
+import http from 'http';
+
+const PORT = 8080;
+let nextId = 3;
+let users = [
+  { id: 1, name: 'Rudra', email: 'rudra@example.com' },
+  { id: 2, name: 'Ravi', email: 'ravi@example.com' },
+];
+
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(payload));
+}
+
+const server = http.createServer((req, res) => {
+  sendJson(res, 200, { message: 'Pure Node.js HTTP API ready' });
+});
+
+server.listen(PORT, () => {
+  console.log(`Node HTTP CRUD server running on http://localhost:${PORT}`);
+});
