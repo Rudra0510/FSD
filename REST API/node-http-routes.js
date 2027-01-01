@@ -34,11 +34,25 @@ function readBody(req) {
 const server = http.createServer(async (req, res) => {
   const { method, url } = req;
 
-  if (method === 'GET' && url === '/users') {
-    return sendJson(res, 200, users);
-  }
+  try {
+    if (method === 'GET' && url === '/users') {
+      return sendJson(res, 200, users);
+    }
 
-  sendJson(res, 404, { message: 'Route not found' });
+    if (method === 'POST' && url === '/users') {
+      const body = await readBody(req);
+      if (!body.name || !body.email) {
+        return sendJson(res, 400, { message: 'Name and email are required' });
+      }
+      const user = { id: nextId++, name: body.name, email: body.email };
+      users.push(user);
+      return sendJson(res, 201, user);
+    }
+
+    sendJson(res, 404, { message: 'Route not found' });
+  } catch {
+    sendJson(res, 400, { message: 'Invalid JSON body' });
+  }
 });
 
 server.listen(PORT, () => {
