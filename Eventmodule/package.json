@@ -1,0 +1,12 @@
+{
+  "name": "eventmodule-exp1",
+  "version": "1.0.0",
+  "description": "Experiment 1 - EventEmitter, DOM-like events, and Event Loop",
+  "main": "prg1.js",
+  "scripts": {
+    "prg1": "node prg1.js",
+    "prg2": "node prg2.js",
+    "prg3": "node prg3.js"
+  },
+  "license": "ISC"
+}
