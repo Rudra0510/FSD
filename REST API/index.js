@@ -13,6 +13,15 @@ app.get('/users', (req, res) => {
   res.json(users);
 });
 
+// GET: fetch single user by ID
+app.get('/users/:id', (req, res) => {
+  const user = users.find((u) => u.id === Number(req.params.id));
+  if (!user) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+  res.json(user);
+});
+
 // POST: create a new user
 app.post('/users', (req, res) => {
   const user = {
