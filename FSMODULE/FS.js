@@ -36,6 +36,8 @@ async function updateFile() {
 async function main() {
   await createFile();
   await readFile();
+  await updateFile();
+  await readFile();
 }
 
 main();
