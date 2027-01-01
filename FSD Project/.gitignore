@@ -1,0 +1,11 @@
+node_modules/
+.env
+server/.env
+.vercel/
+server/uploads/notes/*
+!server/uploads/notes/.gitkeep
+server/uploads/lostFound/*
+!server/uploads/lostFound/.gitkeep
+client/dist/
+*.log
+.DS_Store
