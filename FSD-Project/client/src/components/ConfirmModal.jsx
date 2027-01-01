@@ -6,6 +6,7 @@ export function ConfirmModal({
   title = 'Confirm Action',
   message,
   confirmLabel = 'Delete',
+  confirmVariant = 'danger',
   loading = false,
   onConfirm,
   onCancel,
@@ -17,7 +18,7 @@ export function ConfirmModal({
         <Button variant="secondary" onClick={onCancel} disabled={loading}>
           Cancel
         </Button>
-        <Button variant="danger" onClick={onConfirm} disabled={loading}>
+        <Button variant={confirmVariant} onClick={onConfirm} disabled={loading}>
           {loading ? 'Processing...' : confirmLabel}
         </Button>
       </div>

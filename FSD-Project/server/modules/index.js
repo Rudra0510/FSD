@@ -4,6 +4,7 @@ const complaintRoutes = require('./complaints/complaint.routes');
 const communityRoutes = require('./community/post.routes');
 const noteRoutes = require('./notes/note.routes');
 const lostFoundRoutes = require('./lostFound/item.routes');
+const usersRoutes = require('./users/users.routes');
 
 /**
  * Central module registry.
@@ -17,6 +18,7 @@ const moduleRoutes = [
   { path: '/api/community', router: communityRoutes },
   { path: '/api/notes', router: noteRoutes },
   { path: '/api/lost-found', router: lostFoundRoutes },
+  { path: '/api/users', router: usersRoutes },
 ];
 
 function registerModules(app) {

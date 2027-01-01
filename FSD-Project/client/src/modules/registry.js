@@ -3,6 +3,7 @@ import { ComplaintsPage } from './complaints/pages/ComplaintsPage';
 import { CommunityPage } from './community/pages/CommunityPage';
 import { NotesPage } from './notes/pages/NotesPage';
 import { LostFoundPage } from './lostFound/pages/LostFoundPage';
+import { UsersPage } from './users/pages/UsersPage';
 
 /**
  * Central frontend module registry.
@@ -44,5 +45,13 @@ export const APP_MODULES = [
     path: '/lost-found',
     icon: 'lostFound',
     element: LostFoundPage,
+  },
+  {
+    key: 'users',
+    label: 'Users',
+    path: '/users',
+    icon: 'users',
+    element: UsersPage,
+    adminOnly: true,
   },
 ];

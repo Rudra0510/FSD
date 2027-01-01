@@ -51,7 +51,7 @@ export function Sidebar({ isOpen, onClose }) {
 
         <nav className="drawer-nav">
           <div className="drawer-label">Menu</div>
-          {APP_MODULES.map((mod) => {
+          {APP_MODULES.filter((mod) => !mod.adminOnly || isAdmin).map((mod) => {
             const Icon = Icons[mod.icon];
             return (
               <NavLink

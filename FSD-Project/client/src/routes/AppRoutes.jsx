@@ -13,6 +13,11 @@ function PublicOnly({ children }) {
   return isAuthenticated ? <Navigate to="/dashboard" replace /> : children;
 }
 
+function AdminOnly({ children }) {
+  const { isAdmin } = useAuth();
+  return isAdmin ? children : <Navigate to="/dashboard" replace />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -38,7 +43,14 @@ export function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           {APP_MODULES.map((mod) => {
             const Page = mod.element;
-            return <Route key={mod.key} path={mod.path} element={<Page />} />;
+            const element = mod.adminOnly ? (
+              <AdminOnly>
+                <Page />
+              </AdminOnly>
+            ) : (
+              <Page />
+            );
+            return <Route key={mod.key} path={mod.path} element={element} />;
           })}
           <Route path="/profile" element={<ProfilePage />} />
         </Route>

@@ -36,7 +36,7 @@ export function Topbar({ onOpenDrawer }) {
         </div>
 
         <nav className="navbar-links" aria-label="Main navigation">
-          {APP_MODULES.map((mod) => (
+          {APP_MODULES.filter((mod) => !mod.adminOnly || isAdmin).map((mod) => (
             <NavLink
               key={mod.path}
               to={mod.path}
